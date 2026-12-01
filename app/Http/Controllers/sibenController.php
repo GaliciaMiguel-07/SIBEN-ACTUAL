@@ -166,7 +166,7 @@ abstract class sibenController
                 ['Informe nacional', 'informes.informe_nacional'],
                 ['Cambiar captura', 'siben.captura'],
                 ['Lista usuarios', 'admin.usuarios.index'],
-                ['Informes escuelas', null],
+                ['Informes escuelas', 'consultas.escuelas'],
                 ['Consulta histórico', 'consultas_historico.admin.form'],
                 ['Consulta personal', 'consultas_personal.formulario'],
                 ['Prueba Verhoeff', 'siben.prueba_verhoeff'],
@@ -370,50 +370,60 @@ abstract class sibenController
         return view('siben.archivos', compact('clave', 'anterior'));
     }
 
-    public function listados()
+    
+    public function listados($id_escuela = null)
     {
         $ctx = $this->contexto();
+        $nivel = (int) ($ctx['nivel'] ?? 0);
+        $modulo = $ctx['modulo'] ?? null;
 
-        $id_escuela    = $ctx['id_escuela'];
-        $modulo        = $ctx['modulo'];
-        $nivel         = $ctx['nivel'];
-        $captura       = $ctx['captura'];
-        $nombreEntidad = $ctx['id_renapo'];
-
-        $escuelaStatus = EscuelaStatus::where('id_escuela', $id_escuela)->where('modulo', $modulo)->first();
-        $oficializar   = $escuelaStatus ? $escuelaStatus->oficializar : 0;
-
-        $opcionesMenu  = [];
-        $opcionesMenu2 = [];
-
-        if ($nivel == 3) {
-            $opcionesMenu[] = ['siben', 'Ver Avance', 'avanceEscuela', 0];
+        // Esta pantalla es exclusiva del administrador.
+        if ($nivel !== 1) {
+            abort(403, 'No tienes permiso para consultar estos informes.');
         }
 
-        $opcionesMenu[] = ['informes', 'Listado Alumnos', 'listadoAlumnos', 1];
-        $opcionesMenu[] = ['informes', 'Estadística Alumnos', 'estadisticaAlumnos', 1];
-        $opcionesMenu[] = ['informes', 'Listado Docentes', 'listadoDocentes', 1];
-        $opcionesMenu[] = ['informes', 'Estadística Docentes', 'estadisticaDocentes', 1];
-        $opcionesMenu[] = ['informes', 'Listado Personal', 'listadoPersonal', 1];
-        $opcionesMenu[] = ['informes', 'Estadística Personal', 'estadisticaPersonal', 1];
+        $id_escuela = $id_escuela ?? request()->query('id_escuela');
 
-        $opcionesMenu2[] = ['informes', 'Datos Escuela', 'datosEscuela', 1];
-        $opcionesMenu2[] = ['informes', 'Contrataciones Docente', 'listadoContra', 1];
-        $opcionesMenu2[] = ['informes', 'Asignaturas Docente', 'listadoAsignatura', 1];
-        $opcionesMenu2[] = ['informes', 'Alumnos No egresados', 'listadoEgresados', 1];
-
-        if ($nivel == 3 && $nombreEntidad == 'GT') {
-            $opcionesMenu[] = ['siben', 'Finalizar Captura', 'finalizaCaptura', 0];
-        }
-        if ($nivel == 3 && $captura) {
-            $opcionesMenu[] = ['siben', 'Finalizar Captura', 'finalizaCaptura', 0];
-        }
-        if ($nivel == 3 && $captura == 0) {
-            $opcionesMenu[] = ['siben', 'Oficializar Informaci&oacute;n', 'oficializarInformacion', 0, null, $oficializar];
+        if (!$id_escuela || !is_numeric($id_escuela)) {
+            return redirect()->route('consultas.escuelas');
         }
 
-        return view('siben.listados', compact('opcionesMenu', 'opcionesMenu2'));
+        // Validar la escuela antes de guardarla en la sesión.
+        $escuela = Escuela2::where('id', (int) $id_escuela)
+            ->where('modulo', $modulo)
+            ->where('status', 'a')
+            ->where('unica', '<', 2)
+            ->first();
+
+        if (!$escuela) {
+            abort(403, 'La escuela seleccionada no está disponible para tu módulo.');
+        }
+
+        // Guardar únicamente una escuela previamente validada.
+        session([
+            'Usuario.id_escuela' => $escuela->id,
+        ]);
+
+        $opcionesMenu = [
+            1  => ['informes', 'Listado Alumnos', 'listadoAlumnos', 1],
+            2  => ['informes', 'Estadística Alumnos', 'estadisticaAlumnos', 1],
+            3  => ['informes', 'Listado Docentes', 'listadoDocentes', 1],
+            4  => ['informes', 'Estadística Docentes', 'estadisticaDocentes', 1],
+            5  => ['informes', 'Listado Personal', 'listadoPersonal', 1],
+            6  => ['informes', 'Estadística Personal', 'estadisticaPersonal', 1],
+            7  => ['informes', 'Datos Escuela', 'datosEscuela', 1],
+            9  => ['informes', 'Lista Alumnos NO Curp', 'listaCurp', 1],
+            10 => ['informes', 'Lista Personal NO Curp', 'listaCurpPer', 1],
+            11 => ['informes', 'Contrataciones Docente', 'listadoContra', 1],
+            12 => ['informes', 'Asignaturas Docente', 'listadoAsignatura', 1],
+            13 => ['informes', 'Alumnos No egresados', 'listadoEgresados', 1],
+        ];
+
+        $anterior = true;
+
+        return view('consultas.listados', compact('opcionesMenu', 'anterior'));
     }
+
   
     public function datosEscuela()
     {
