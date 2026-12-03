@@ -1,41 +1,40 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Response;
-use App\Http\Controllers\Admin\UsuarioController;
-use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\TwoFactorController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\sibenController;
-use App\Http\Controllers\BusquedaEscuelasController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\DirectorioController;
+use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\AlumnosController;
-use App\Http\Controllers\PersonalController;
-use App\Http\Controllers\InformesController;
-use App\Http\Controllers\ConsultasHistoricoController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\TwoFactorController;
+use App\Http\Controllers\BusquedaEscuelasController;
 use App\Http\Controllers\ConsultaPersonalController;
 use App\Http\Controllers\ConsultasController;
+use App\Http\Controllers\ConsultasHistoricoController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InformesController;
+use App\Http\Controllers\PersonalController;
+use App\Http\Controllers\sibenController;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Route;
 
 // ─── Rutas públicas ──────────────────────────────────────────────────────────
 
 // Página principal pública (no requiere login)
-Route::get('/', fn() => view('layouts.home'))->name('home');
+Route::get('/', fn () => view('layouts.home'))->name('home');
 
 // Login
-Route::get ('/login',  [LoginController::class, 'showForm'])->name('login');
-Route::post('/login',  [LoginController::class, 'login']);
+Route::get('/login', [LoginController::class, 'showForm'])->name('login');
+Route::post('/login', [LoginController::class, 'login']);
 
 // ─── 2FA (público con guardia interna) ───────────────────────────────────────
 // El usuario aún NO está autenticado cuando llega aquí
-Route::get ('/2fa/verificar', [TwoFactorController::class, 'showVerifyForm'])->name('2fa.verificar');
+Route::get('/2fa/verificar', [TwoFactorController::class, 'showVerifyForm'])->name('2fa.verificar');
 Route::post('/2fa/verificar', [TwoFactorController::class, 'verify'])->name('2fa.verificar.post');
 
 // Configuración 2FA: accesible con sesión pendiente o sesión autenticada
 // La guardia fina está en TwoFactorController@showSetup y @enable
-Route::get ('/2fa/configurar', [TwoFactorController::class, 'showSetup'])->name('2fa.configurar');
+Route::get('/2fa/configurar', [TwoFactorController::class, 'showSetup'])->name('2fa.configurar');
 Route::post('/2fa/configurar', [TwoFactorController::class, 'enable'])->name('2fa.configurar.post');
-
 
 // ─── Rutas Públicas (Sin inicio de sesión) ───────────────────────────────────
 Route::prefix('siben/busqueda-escuelas')->group(function () {
@@ -45,13 +44,13 @@ Route::prefix('siben/busqueda-escuelas')->group(function () {
     Route::match(['get', 'post'], '/detalles/{id_escuela?}', [BusquedaEscuelasController::class, 'detallesEscuela'])->name('siben.busqueda_escuelas.detalles');
 });
 
-
 // Imágenes en resources/images/ (fuera de public/) — asset() no las alcanza
 Route::get('/images/{filename}', function (string $filename) {
-    $path = resource_path('images/' . $filename);
-    if (!file_exists($path)) {
+    $path = resource_path('images/'.$filename);
+    if (! file_exists($path)) {
         abort(404);
     }
+
     return Response::file($path);
 })->where('filename', '[a-zA-Z0-9._\-]+')->name('imagen');
 
@@ -205,6 +204,8 @@ Route::middleware(['auth', 'no.cache'])->group(function () {
     Route::post('/alumnos/cambio-escuela/guardar', [AlumnosController::class, 'cambioEscuela'])
         ->name('alumnos.cambioEscuela');
 
+    Route::get('/alumnos/bajas/definitiva', [AlumnosController::class, 'bajasDefinitiva'])
+        ->name('alumnos.bajasDefinitiva');
 
     // ── Consultas Histórico ──────────────────────────────────────────────────
     Route::prefix('consultas-historico')->name('consultas_historico.')->group(function () {
@@ -252,7 +253,6 @@ Route::middleware(['auth', 'no.cache'])->group(function () {
     // Lo usa sibenController::consultaAlumnos() para el botón "Detalle".
     Route::middleware('nivel:1,2,3,4')->match(['get', 'post'], '/consultasHistorico/detalleAlumno/{nid?}', [ConsultasHistoricoController::class, 'detalle'])
         ->name('consultasHistoricos.detalleAlumno');
-
 
     Route::get('/personal', [PersonalController::class, 'menu'])->name('personal.menu');
 
@@ -302,11 +302,11 @@ Route::middleware(['auth', 'no.cache'])->group(function () {
     // ── Informes de escuelas (solo administrador, nivel 1) ──────────────
     Route::middleware('nivel:1')->prefix('consultas')->name('consultas.')->group(function () {
 
-    Route::get('/escuelas', [ConsultasController::class, 'listaEscuelas'])
-        ->name('escuelas');
+        Route::get('/escuelas', [ConsultasController::class, 'listaEscuelas'])
+            ->name('escuelas');
 
-    Route::get('/listados', [ConsultasController::class, 'listados'])
-        ->name('listados');
+        Route::get('/listados', [ConsultasController::class, 'listados'])
+            ->name('listados');
     });
 
     // ── Listados oficiales e informativos (niveles 2, 3, 4 y 6) ──────────────
@@ -338,7 +338,6 @@ Route::middleware(['auth', 'no.cache'])->group(function () {
         Route::get('/informes/lista-curp-personal', [InformesController::class, 'listaCurpPer'])
             ->name('informes.lista_curp_personal');
     });
-
 
     // Desactivar 2FA (bloqueado por política, requiere sesión para mostrar mensaje en flujo normal)
     Route::post('/2fa/desactivar', [TwoFactorController::class, 'disable'])->name('2fa.desactivar');

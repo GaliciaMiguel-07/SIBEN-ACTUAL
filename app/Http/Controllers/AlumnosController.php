@@ -35,58 +35,58 @@ class AlumnosController extends sibenController
      */
     public function index()
     {
-        $ctx        = $this->contexto();
-        $nivel      = $ctx['nivel'] ?? null;
-        $captura    = $ctx['captura'] ?? false;
+        $ctx = $this->contexto();
+        $nivel = $ctx['nivel'] ?? null;
+        $captura = $ctx['captura'] ?? false;
         $id_escuela = $ctx['id_escuela'] ?? null;
 
         // Seguridad: Verificar que el usuario esté autenticado
-        if (!$nivel) {
+        if (! $nivel) {
             return redirect()->route('login');
         }
 
-        $mensaje = "";
+        $mensaje = '';
         $opcMenu = [];
 
         switch ($nivel) {
             case 2: // Menú para enlaces
                 $opcMenu = [
                     'Captura' => [
-                        ['alumnos', 'Editar Alumno', 'listaEscuelas']
+                        ['alumnos', 'Editar Alumno', 'listaEscuelas'],
                     ],
                     'Bajas' => [
                         ['bajas', 'Definitiva', 'busquedaAlumnos/d/'],
                         ['bajas', 'Listado Bajas Temp.', 'busquedaAlumnos2/t/'],
-                        ['bajas', 'Listado Bajas Def.', 'busquedaAlumnos2/d/']
+                        ['bajas', 'Listado Bajas Def.', 'busquedaAlumnos2/d/'],
                     ],
                     'Consultas' => [
                         ['consultasHistorico', 'Individual', 'busquedaGlobal/p'],
-                        ['consultasHistorico', 'Global', 'busquedaGlobal/g']
-                    ]
+                        ['consultasHistorico', 'Global', 'busquedaGlobal/g'],
+                    ],
                 ];
                 break;
 
             case 3: // Menú para supervisores
                 $opcMenu = [
                     'Captura' => [
-                        ['alumnos', 'Editar Alumno', 'busquedaAlumnos/e/' . $id_escuela]
+                        ['alumnos', 'Editar Alumno', 'busquedaAlumnos/e/'.$id_escuela],
                     ],
                     'Bajas' => [
                         ['bajas', 'Lista B. Temp.', 'listadosBajas/t'],
                         ['bajas', 'Lista B. Def.', 'listadosBajas/d'],
                     ],
                     'Egresados' => [
-                        ['egresados', 'Egresados', 'busquedax']
+                        ['egresados', 'Egresados', 'busquedax'],
                     ],
                     'Consultas' => [
                         ['consultasHistorico', 'Individual', 'busquedaGlobal/p'],
-                        ['consultasHistorico', 'Global', 'busquedaGlobal/g']
+                        ['consultasHistorico', 'Global', 'busquedaGlobal/g'],
                     ],
                     'EscuelaPractica' => [
-                        ['escuelasPractica', 'Edición', 'buscarEscuelas']
-                    ]
+                        ['escuelasPractica', 'Edición', 'buscarEscuelas'],
+                    ],
                 ];
-                if (!$captura) {
+                if (! $captura) {
                     $mensaje = '<div style="background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; text-align: center;"><h2>La captura está finalizada</h2></div>';
                 }
                 break;
@@ -95,24 +95,24 @@ class AlumnosController extends sibenController
                 $opcMenu = [
                     'Captura' => [
                         ['alumnos', 'Altas Alumno', 'opcionesAltaAlumno'],
-                        ['alumnos', 'Reinscribir', 'busquedaAlumnos/i/' . $id_escuela],
-                        ['alumnos', 'Editar Alumno', 'busquedaAlumnos/e/' . $id_escuela],
-                        ['alumnos', 'Cambio Escuela', 'opcionCambioEscuela']
+                        ['alumnos', 'Reinscribir', 'busquedaAlumnos/i/'.$id_escuela],
+                        ['alumnos', 'Editar Alumno', 'busquedaAlumnos/e/'.$id_escuela],
+                        ['alumnos', 'Cambio Escuela', 'opcionCambioEscuela'],
                     ],
                     'Bajas' => [
-                        ['alumnos', 'Temporales', 'busquedaAlumnos/t/' . $id_escuela],
+                        ['alumnos', 'Temporales', 'busquedaAlumnos/t/'.$id_escuela],
                         ['bajas', 'Lista B. Temp.', 'listadosBajas/t'],
-                        ['bajas', 'Lista B. Def.', 'listadosBajas/d']
+                        ['bajas', 'Lista B. Def.', 'listadosBajas/d'],
                     ],
                     'Egresados' => [
-                        ['egresados', 'Egresados', 'busquedax']
+                        ['egresados', 'Egresados', 'busquedax'],
                     ],
                     'Consultas' => [
                         ['consultasHistorico', 'Individual', 'busquedaGlobal/p'],
-                        ['consultasHistorico', 'Global', 'busquedaGlobal/g']
-                    ]
+                        ['consultasHistorico', 'Global', 'busquedaGlobal/g'],
+                    ],
                 ];
-                if (!$captura) {
+                if (! $captura) {
                     $mensaje = '<div style="background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; text-align: center;"><h2>La captura está finalizada</h2></div>';
                 }
                 break;
@@ -121,11 +121,11 @@ class AlumnosController extends sibenController
                 $opcMenu = [
                     'Bajas' => [
                         ['bajas', 'Listado Bajas Temp.', 'busquedaAlumnos2/t/'],
-                        ['bajas', 'Listado Bajas Def.', 'busquedaAlumnos2/d/']
+                        ['bajas', 'Listado Bajas Def.', 'busquedaAlumnos2/d/'],
                     ],
                     'Consultas' => [
-                        ['consultasHistorico', 'Individual', 'busquedaGlobal/p']
-                    ]
+                        ['consultasHistorico', 'Individual', 'busquedaGlobal/p'],
+                    ],
                 ];
                 break;
         }
@@ -139,8 +139,8 @@ class AlumnosController extends sibenController
      */
     public function listaEscuelas(?Request $request = null)
     {
-        $ctx        = $this->contexto();
-        $modulo     = $ctx['modulo'] ?? null;
+        $ctx = $this->contexto();
+        $modulo = $ctx['modulo'] ?? null;
         $id_entidad = $ctx['id_entidad'] ?? null;
 
         $escuelas = Escuela2::where('status', 'a')
@@ -179,7 +179,7 @@ class AlumnosController extends sibenController
                 ->where('unica', '<', 2)
                 ->exists();
 
-            if (!$permitida) {
+            if (! $permitida) {
                 return response('No autorizado para seleccionar esta escuela', 403);
             }
 
@@ -199,12 +199,12 @@ class AlumnosController extends sibenController
         $nivel = (int) ($ctx['nivel'] ?? 0);
 
         if (in_array($nivel, [3, 4], true)) {
-            return !empty($ctx['id_escuela']) ? (int) $ctx['id_escuela'] : null;
+            return ! empty($ctx['id_escuela']) ? (int) $ctx['id_escuela'] : null;
         }
 
         $resuelta = $id_escuela_param ?? ($ctx['id_escuela'] ?? session('Usuario.id_escuela'));
 
-        return !empty($resuelta) ? (int) $resuelta : null;
+        return ! empty($resuelta) ? (int) $resuelta : null;
     }
 
     /**
@@ -226,23 +226,24 @@ class AlumnosController extends sibenController
      */
     public function busquedaAlumnos($opc = null, $id_escuela = null)
     {
-        if (!$opc) {
+        if (! $opc) {
             return redirect()->route('alumnos.index');
         }
 
-        $ctx           = $this->contexto();
-        $nivel         = (int) ($ctx['nivel'] ?? 0);
-        $id_escuela    = $this->resolverEscuelaTrabajo($id_escuela, $ctx);
+        $ctx = $this->contexto();
+        $nivel = (int) ($ctx['nivel'] ?? 0);
+        $id_escuela = $this->resolverEscuelaTrabajo($id_escuela, $ctx);
         $nombreEntidad = $ctx['id_renapo'] ?? null;
 
-        if (!$id_escuela) {
+        if (! $id_escuela) {
             if ($nivel === 2) {
                 return redirect()->route('alumnos.listaEscuelas');
             }
+
             return response('Escuela no definida', 400);
         }
 
-        if ($nivel === 2 && !$this->escuelaEnEntidadNivel2($id_escuela, $ctx)) {
+        if ($nivel === 2 && ! $this->escuelaEnEntidadNivel2($id_escuela, $ctx)) {
             return response('No autorizado para consultar esa escuela', 403);
         }
 
@@ -251,7 +252,7 @@ class AlumnosController extends sibenController
             ->get();
 
         $modalidadMap = ['e' => 'Escolarizada', 'm' => 'Mixta'];
-        $turnoMap     = ['m' => 'Matutino', 'n' => 'Nocturno', 'v' => 'Vespertino', 'd' => 'Discontinuo'];
+        $turnoMap = ['m' => 'Matutino', 'n' => 'Nocturno', 'v' => 'Vespertino', 'd' => 'Discontinuo'];
 
         $lic = [];
         $esp = [];
@@ -291,29 +292,29 @@ class AlumnosController extends sibenController
 
         if ($opc !== 't') {
             $status = ['i' => 'Inscrito', 'x' => 'No Inscrito', 't' => 'Baja Temporal', 'd' => 'Baja Definitiva'];
-            $url    = route('alumnos.listasAlumnos', ['opc' => $opc, 'id_escuela' => $id_escuela]);
+            $url = route('alumnos.listasAlumnos', ['opc' => $opc, 'id_escuela' => $id_escuela]);
         } else {
             $status = ['i' => 'Inscrito', 'x' => 'No Inscrito'];
-            $url    = route('bajas.listasAlumnos', ['opc' => $opc, 'id_escuela' => $id_escuela]);
+            $url = route('bajas.listasAlumnos', ['opc' => $opc, 'id_escuela' => $id_escuela]);
         }
 
         $tituloTabla = [
             'i' => 'Para la Reinscripción',
             'e' => 'Para la Edición',
-            't' => 'Para las Bajas Temporales'
+            't' => 'Para las Bajas Temporales',
         ];
 
         return view('alumnos.busqueda_alumnos', [
-            'licenciaturas'  => $lic,
+            'licenciaturas' => $lic,
             'especialidades' => $esp,
-            'modalidades'    => $mod,
-            'turnos'         => $tur,
-            'semestres'      => $semestre,
-            'status'         => $status,
-            'opc'            => $opc,
-            'url'            => $url,
-            'tituloTabla'    => $tituloTabla,
-            'anterior'       => route('alumnos.index'),
+            'modalidades' => $mod,
+            'turnos' => $tur,
+            'semestres' => $semestre,
+            'status' => $status,
+            'opc' => $opc,
+            'url' => $url,
+            'tituloTabla' => $tituloTabla,
+            'anterior' => route('alumnos.index'),
         ]);
     }
 
@@ -323,16 +324,16 @@ class AlumnosController extends sibenController
      */
     public function listasAlumnos(Request $request, $opc = null, $id_escuela = null)
     {
-        $ctx        = $this->contexto();
-        $nivel      = (int) ($ctx['nivel'] ?? 0);
-        $buscaData  = $request->input('Busca', []);
+        $ctx = $this->contexto();
+        $nivel = (int) ($ctx['nivel'] ?? 0);
+        $buscaData = $request->input('Busca', []);
         $id_escuela = $this->resolverEscuelaTrabajo($id_escuela, $ctx);
 
-        if (!$id_escuela) {
+        if (! $id_escuela) {
             return response('Escuela no definida', 400);
         }
 
-        if ($nivel === 2 && !$this->escuelaEnEntidadNivel2($id_escuela, $ctx)) {
+        if ($nivel === 2 && ! $this->escuelaEnEntidadNivel2($id_escuela, $ctx)) {
             return response('No autorizado para consultar esa escuela', 403);
         }
 
@@ -347,24 +348,24 @@ class AlumnosController extends sibenController
             ->where('registros.status', '!=', 's');
 
         // Mapeo de campos Busca a su tabla real
-        $camposAlumnos   = ['curp'];
+        $camposAlumnos = ['curp'];
         $camposRegistros = ['id_licenciatura', 'id_especialidad', 'modalidad', 'turno',
-                            'semestre', 'status', 'nid', 'grupo'];
+            'semestre', 'status', 'nid', 'grupo'];
 
         $contador = 0;
         foreach ($buscaData as $valor) {
-            if (!$valor) {
+            if (! $valor) {
                 $contador++;
             }
         }
 
         if ($contador < 8) {
             foreach ($buscaData as $campo => $valor) {
-                if (!empty($valor)) {
+                if (! empty($valor)) {
                     if (in_array($campo, $camposAlumnos, true)) {
-                        $query->where('alumnos.' . $campo, $valor);
+                        $query->where('alumnos.'.$campo, $valor);
                     } elseif (in_array($campo, $camposRegistros, true)) {
-                        $query->where('registros.' . $campo, $valor);
+                        $query->where('registros.'.$campo, $valor);
                     }
                 }
             }
@@ -390,12 +391,12 @@ class AlumnosController extends sibenController
             ? route('alumnos.reinscribirAlumnos')
             : route('alumnos.actualizarAlumno');
 
-        $titulo = ($opc === 'i') ? "Inscribir" : "Editar";
+        $titulo = ($opc === 'i') ? 'Inscribir' : 'Editar';
 
         $renglones = [];
         foreach ($alumnos as $alumno) {
             $boton = '';
-            $parametros = "data[Historia][id_registro]=" . $alumno->id_registro;
+            $parametros = 'data[Historia][id_registro]='.$alumno->id_registro;
 
             if ($alumno->status === 't' && $opc === 'i') {
                 $evento = "confirmacion('$url', '$parametros');";
@@ -405,7 +406,7 @@ class AlumnosController extends sibenController
 
             if (($alumno->modalidad === 'e' && $alumno->semestre < 9) ||
                 ($alumno->modalidad === 'm' && $alumno->semestre < 13)) {
-                $boton = '<input id="b_' . $alumno->id_registro . '" type="button" value="' . $titulo . '" onclick="' . $evento . '" class="boton__primario" style="padding: 4px 12px; font-size: 0.85rem; cursor: pointer;" />';
+                $boton = '<input id="b_'.$alumno->id_registro.'" type="button" value="'.$titulo.'" onclick="'.$evento.'" class="boton__primario" style="padding: 4px 12px; font-size: 0.85rem; cursor: pointer;" />';
             }
 
             $accion = $boton;
@@ -419,24 +420,34 @@ class AlumnosController extends sibenController
             }
 
             switch ($alumno->status) {
-                case 'x': $estilo = 'text-align:center; background-color: var(--error, #dc3545); color: #fff; font-weight: bold; padding: 4px; border-radius: 4px;'; $estado = 'No Insc.'; break;
-                case 't': $estilo = 'text-align:center; background-color: #17a2b8; color: #fff; font-weight: bold; padding: 4px; border-radius: 4px;'; $estado = 'B. Temp.'; break;
-                case 'i': $estilo = 'text-align:center; background-color: var(--exito, #28a745); color: #fff; font-weight: bold; padding: 4px; border-radius: 4px;'; $estado = 'Insc.'; break;
-                case 'd': $estilo = 'text-align:center; background-color: #ffc107; color: #212529; font-weight: bold; padding: 4px; border-radius: 4px;'; $estado = 'B. Def.'; break;
-                default:  $estilo = ''; $estado = ''; break;
+                case 'x': $estilo = 'text-align:center; background-color: var(--error, #dc3545); color: #fff; font-weight: bold; padding: 4px; border-radius: 4px;';
+                    $estado = 'No Insc.';
+                    break;
+                case 't': $estilo = 'text-align:center; background-color: #17a2b8; color: #fff; font-weight: bold; padding: 4px; border-radius: 4px;';
+                    $estado = 'B. Temp.';
+                    break;
+                case 'i': $estilo = 'text-align:center; background-color: var(--exito, #28a745); color: #fff; font-weight: bold; padding: 4px; border-radius: 4px;';
+                    $estado = 'Insc.';
+                    break;
+                case 'd': $estilo = 'text-align:center; background-color: #ffc107; color: #212529; font-weight: bold; padding: 4px; border-radius: 4px;';
+                    $estado = 'B. Def.';
+                    break;
+                default:  $estilo = '';
+                    $estado = '';
+                    break;
             }
 
             $statusHtml = "<div style='{$estilo}'>{$estado}</div>";
 
             $renglones[$alumno->id_registro] = [
-                'nid'              => $alumno->nid,
+                'nid' => $alumno->nid,
                 'apellido_paterno' => $alumno->apellido_paterno,
                 'apellido_materno' => $alumno->apellido_materno,
-                'nombre'           => $alumno->nombre,
-                'curp'             => $alumno->curp,
-                'semestre'         => $alumno->semestre,
-                'status'           => $statusHtml,
-                'accion'           => $accion,
+                'nombre' => $alumno->nombre,
+                'curp' => $alumno->curp,
+                'semestre' => $alumno->semestre,
+                'status' => $statusHtml,
+                'accion' => $accion,
             ];
         }
 
@@ -451,32 +462,32 @@ class AlumnosController extends sibenController
      */
     public function reinscribirAlumnos(Request $request)
     {
-        $ctx           = $this->contexto();
-        $id_escuela    = $ctx['id_escuela'] ?? null;
+        $ctx = $this->contexto();
+        $id_escuela = $ctx['id_escuela'] ?? null;
         $nombreEntidad = $ctx['id_renapo'] ?? null;
 
-        $escuela       = Escuela::find($id_escuela);
+        $escuela = Escuela::find($id_escuela);
         $sostenimiento = $escuela->sostenimiento ?? null;
 
         $id_registro = $request->input('data.Historia.id_registro', $request->input('Historia.id_registro', $request->input('id_registro')));
 
         if ($request->isMethod('post') && $request->has('Registro')) {
-            $datosAlumno       = $request->input('Alumno', []);
-            $datosRegistro     = $request->input('Registro', []);
+            $datosAlumno = $request->input('Alumno', []);
+            $datosRegistro = $request->input('Registro', []);
             $datosBachillerato = $request->input('AlumnoBachillerato', []);
 
             $parametros = [
-                'nid'             => $datosAlumno['numero_identificador'] ?? null,
-                'id_registro'     => $datosRegistro['id'] ?? null,
+                'nid' => $datosAlumno['numero_identificador'] ?? null,
+                'id_registro' => $datosRegistro['id'] ?? null,
                 'id_licenciatura' => $datosRegistro['id_licenciatura'] ?? null,
                 'id_especialidad' => $datosRegistro['id_especialidad'] ?? null,
-                'matricula'       => $datosRegistro['matricula'] ?? null,
-                'semestre'        => $datosRegistro['semestre'] ?? null,
-                'id_escuela'      => $id_escuela,
-                'captura'         => $this->captura_actual
+                'matricula' => $datosRegistro['matricula'] ?? null,
+                'semestre' => $datosRegistro['semestre'] ?? null,
+                'id_escuela' => $id_escuela,
+                'captura' => $this->captura_actual,
             ];
 
-            $errores = (new Registro())->inscripcionAlumno($parametros);
+            $errores = (new Registro)->inscripcionAlumno($parametros);
 
             if (empty($errores)) {
                 $datosRegistro['status'] = 'i';
@@ -494,7 +505,7 @@ class AlumnosController extends sibenController
 
                 $regModel = Registro::find($datosRegistro['id'] ?? null);
                 if ($regModel) {
-                    $apoyos = (new Registro())->uneApoyos($datosRegistro);
+                    $apoyos = (new Registro)->uneApoyos($datosRegistro);
                     $datosRegistro['apoyos'] = $apoyos;
                     // Saneado: ConvertEmptyStringsToNull convierte "" → null;
                     // registros.turno/modalidad/grupo/etc. son NOT NULL → error al hacer UPDATE con null.
@@ -506,7 +517,7 @@ class AlumnosController extends sibenController
                     $regModel->update($datosRegistro);
                 }
 
-                if (!empty($datosAlumno['numero_identificador'])) {
+                if (! empty($datosAlumno['numero_identificador'])) {
                     // Mismo saneado: ConvertEmptyStringsToNull → NOT NULL constraint en alumnos.
                     foreach (['correo', 'telefono', 'cp'] as $_f) {
                         if (array_key_exists($_f, $datosAlumno) && $datosAlumno[$_f] === null) {
@@ -531,12 +542,13 @@ class AlumnosController extends sibenController
 
                 return response()->json(['status' => 'success']);
             } else {
-                $mensajes = "";
+                $mensajes = '';
                 for ($i = 1; $i <= 4; $i++) {
-                    if (!empty($errores[$i])) {
-                        $mensajes .= $errores[$i] . "\n";
+                    if (! empty($errores[$i])) {
+                        $mensajes .= $errores[$i]."\n";
                     }
                 }
+
                 return response($mensajes, 400);
             }
         }
@@ -547,13 +559,13 @@ class AlumnosController extends sibenController
             ->where('id', $id_registro)
             ->first();
 
-        if (!$infoAlumno) {
+        if (! $infoAlumno) {
             return response('Registro no encontrado', 404);
         }
 
-        $infoAlumno2      = Alumno::where('numero_identificador', $infoAlumno->nid)->first();
+        $infoAlumno2 = Alumno::where('numero_identificador', $infoAlumno->nid)->first();
         $infoBachillerato = AlumnoBachillerato::where('nid', $infoAlumno->nid)->first();
-        $infoBecado       = BecasPractica::where('nid', $infoAlumno->nid)->first();
+        $infoBecado = BecasPractica::where('nid', $infoAlumno->nid)->first();
 
         $municipio_nacimiento = Municipio::where('id_entidad', $infoAlumno2->entidad_nacimiento ?? 0)->pluck('municipio', 'id');
         $entidades = Entidad::where('id', '<', 33)->pluck('entidad', 'id')->toArray();
@@ -627,7 +639,7 @@ class AlumnosController extends sibenController
 
         $becado = Historia::CriteriosBecadosStatic($sostenimiento, $infoAlumno->semestre, $infoAlumno->modalidad, $infoAlumno->id_licenciatura);
 
-        return view('alumnos.' . $vista, compact(
+        return view('alumnos.'.$vista, compact(
             'infoAlumno', 'infoAlumno2', 'infoBachillerato', 'infoBecado',
             'municipio_nacimiento', 'entidades', 'municipios_bach', 'bachilleratos',
             'entidad_nac', 'licenciatura', 'nacionalidad', 'especialidad', 'discapacidad',
@@ -643,8 +655,8 @@ class AlumnosController extends sibenController
      */
     public function actualizarAlumno(Request $request)
     {
-        $ctx           = $this->contexto();
-        $nivel         = (int) ($ctx['nivel'] ?? 0);
+        $ctx = $this->contexto();
+        $nivel = (int) ($ctx['nivel'] ?? 0);
         $nombreEntidad = $ctx['id_renapo'] ?? null;
 
         // El botón "Editar" envía data[Historia][id_registro]=X
@@ -662,7 +674,7 @@ class AlumnosController extends sibenController
             ->where('captura', $this->captura_actual)
             ->first(['id', 'id_escuela']);
 
-        if (!$registroBase) {
+        if (! $registroBase) {
             return response('Registro no encontrado', 404);
         }
 
@@ -674,7 +686,7 @@ class AlumnosController extends sibenController
             $id_escuela = $escuelaUsuario;
         } elseif ($nivel === 2) {
             $id_escuela = (int) $registroBase->id_escuela;
-            if (!$this->escuelaEnEntidadNivel2($id_escuela, $ctx)) {
+            if (! $this->escuelaEnEntidadNivel2($id_escuela, $ctx)) {
                 return response('No autorizado', 403);
             }
         } else {
@@ -684,29 +696,29 @@ class AlumnosController extends sibenController
             }
         }
 
-        $escuela       = Escuela::find($id_escuela);
+        $escuela = Escuela::find($id_escuela);
         $sostenimiento = $escuela->sostenimiento ?? null;
 
         if ($request->isMethod('post') && $request->has('Alumno')) {
-            $datosAlumno   = $request->input('Alumno', []);
+            $datosAlumno = $request->input('Alumno', []);
             $datosRegistro = $request->input('Registro', []);
-            $datosBach     = $request->input('AlumnoBachillerato', []);
+            $datosBach = $request->input('AlumnoBachillerato', []);
 
             $parametros = [
-                'nid'             => $datosAlumno['numero_identificador'] ?? null,
-                'id_registro'     => $datosRegistro['id'] ?? null,
+                'nid' => $datosAlumno['numero_identificador'] ?? null,
+                'id_registro' => $datosRegistro['id'] ?? null,
                 'id_licenciatura' => $datosRegistro['id_licenciatura'] ?? null,
                 'id_especialidad' => $datosRegistro['id_especialidad'] ?? null,
-                'matricula'       => $datosRegistro['matricula'] ?? null,
-                'semestre'        => $datosRegistro['semestre'] ?? null,
-                'id_escuela'      => $id_escuela,
-                'curp'            => $datosAlumno['curp'] ?? null,
-                'captura'         => $this->captura_actual
+                'matricula' => $datosRegistro['matricula'] ?? null,
+                'semestre' => $datosRegistro['semestre'] ?? null,
+                'id_escuela' => $id_escuela,
+                'curp' => $datosAlumno['curp'] ?? null,
+                'captura' => $this->captura_actual,
             ];
 
-            $errores = (new Registro())->inscripcionAlumno($parametros);
+            $errores = (new Registro)->inscripcionAlumno($parametros);
 
-            if (!empty($datosAlumno) && !Alumno::validaNombreStatic($datosAlumno)) {
+            if (! empty($datosAlumno) && ! Alumno::validaNombreStatic($datosAlumno)) {
                 return response("Error: Favor de quitar acentos o diéresis en el nombre: {$datosAlumno['nombre']} {$datosAlumno['apellido_paterno']} {$datosAlumno['apellido_materno']}", 400);
             }
 
@@ -721,16 +733,16 @@ class AlumnosController extends sibenController
                     return response('Error en fecha CURP', 400);
                 }
 
-                $datosAlumno['fecha_nacimiento'] = ($datosCurp['anio'] ?? '') . '-' . ($datosCurp['mes'] ?? '') . '-' . ($datosCurp['dia'] ?? '');
+                $datosAlumno['fecha_nacimiento'] = ($datosCurp['anio'] ?? '').'-'.($datosCurp['mes'] ?? '').'-'.($datosCurp['dia'] ?? '');
                 $datosAlumno['entidad_nacimiento'] = $datosCurp['entidad'] ?? '';
 
-                $datosRegistro['apoyos'] = (new Registro())->uneApoyos($datosRegistro);
+                $datosRegistro['apoyos'] = (new Registro)->uneApoyos($datosRegistro);
 
                 if (($datosAlumno['discapacidad'] ?? 'n') === 'n') {
                     $datosAlumno['tipo_discapacidad'] = 0;
                 }
 
-                if (!empty($datosRegistro['id'])) {
+                if (! empty($datosRegistro['id'])) {
                     // Saneado registros: mismo problema de ConvertEmptyStringsToNull.
                     foreach (['turno', 'modalidad', 'grupo', 'nid', 'sepa_ingles', 'status'] as $_f) {
                         if (array_key_exists($_f, $datosRegistro) && $datosRegistro[$_f] === null) {
@@ -740,7 +752,7 @@ class AlumnosController extends sibenController
                     Registro::where('id', $datosRegistro['id'])->update($datosRegistro);
                 }
 
-                if (!empty($datosAlumno['numero_identificador'])) {
+                if (! empty($datosAlumno['numero_identificador'])) {
                     // ConvertEmptyStringsToNull convierte campos vacíos a null.
                     // alumnos.correo, .telefono, .cp son NOT NULL sin DEFAULT → hay que sanear.
                     foreach (['correo', 'telefono', 'cp'] as $_f) {
@@ -754,7 +766,7 @@ class AlumnosController extends sibenController
                         }
                     }
                     Alumno::where('numero_identificador', $datosAlumno['numero_identificador'])->update($datosAlumno);
-                    if (!empty($datosBach)) {
+                    if (! empty($datosBach)) {
                         if (($datosBach['id_bachillerato'] ?? 0) != 0) {
                             $datosBach['otro'] = 'no';
                         }
@@ -768,12 +780,13 @@ class AlumnosController extends sibenController
 
                 return response()->json(['status' => 'success']);
             } else {
-                $mensajes = "";
+                $mensajes = '';
                 for ($i = 1; $i <= 7; $i++) {
-                    if (!empty($errores[$i])) {
-                        $mensajes .= $errores[$i] . "\n";
+                    if (! empty($errores[$i])) {
+                        $mensajes .= $errores[$i]."\n";
                     }
                 }
+
                 return response($mensajes, 400);
             }
         }
@@ -784,7 +797,7 @@ class AlumnosController extends sibenController
             ->where('id', $id_registro)
             ->first();
 
-        if (!$infoAlumno) {
+        if (! $infoAlumno) {
             return response('Registro no encontrado', 404);
         }
 
@@ -798,8 +811,8 @@ class AlumnosController extends sibenController
 
         $becado = Historia::CriteriosBecadosStatic($sostenimiento, $infoAlumno->semestre, $infoAlumno->modalidad, $infoAlumno->id_licenciatura);
 
-        if (!empty($infoAlumno->apoyos)) {
-            $apoyos = (new Registro())->separaApoyos($infoAlumno->apoyos);
+        if (! empty($infoAlumno->apoyos)) {
+            $apoyos = (new Registro)->separaApoyos($infoAlumno->apoyos);
 
             foreach ($apoyos as $apoyo => $val) {
                 $infoAlumno->setAttribute($apoyo, $val);
@@ -870,8 +883,12 @@ class AlumnosController extends sibenController
                 $especialidad = [];
 
                 foreach ($opcLicenciaturas as $ol) {
-                    if ($ol->licenciatura) $licenciatura[$ol->id_licenciatura] = $ol->licenciatura->licenciatura;
-                    if ($ol->especialidad) $especialidad[$ol->id_especialidad] = $ol->especialidad->especialidad;
+                    if ($ol->licenciatura) {
+                        $licenciatura[$ol->id_licenciatura] = $ol->licenciatura->licenciatura;
+                    }
+                    if ($ol->especialidad) {
+                        $especialidad[$ol->id_especialidad] = $ol->especialidad->especialidad;
+                    }
                 }
 
                 if ($especialAlumno && $infoAlumno->semestre < 4) {
@@ -923,9 +940,9 @@ class AlumnosController extends sibenController
      */
     public function opcionesAltaAlumno()
     {
-        $ctx        = $this->contexto();
+        $ctx = $this->contexto();
         $id_escuela = $ctx['id_escuela'] ?? session('Usuario.id_escuela');
-        $nivel      = $ctx['nivel'] ?? null;
+        $nivel = $ctx['nivel'] ?? null;
 
         if ($nivel != 4) {
             return redirect()->route('alumnos.index');
@@ -939,7 +956,7 @@ class AlumnosController extends sibenController
                 47, 48, 49, 50,
                 51, 52, 53, 54,
                 55, 56, 57, 58,
-                59, 60
+                59, 60,
             ])
             ->get();
 
@@ -984,39 +1001,39 @@ class AlumnosController extends sibenController
      */
     public function altaAlumno(Request $request)
     {
-        $ctx        = $this->contexto();
+        $ctx = $this->contexto();
         $id_escuela = $ctx['id_escuela'] ?? session('Usuario.id_escuela');
 
         $opcionesCreacion = $request->input('Vuelta', []);
 
         if ($request->isMethod('post') && $request->has('Registro')) {
-            $datosAlumno   = $request->input('Alumno', []);
+            $datosAlumno = $request->input('Alumno', []);
             $datosRegistro = $request->input('Registro', []);
-            $datosBach     = $request->input('AlumnoBachillerato', []);
+            $datosBach = $request->input('AlumnoBachillerato', []);
 
             $datosRegistro['captura'] = $this->captura_actual;
             $datosRegistro['id_escuela'] = $id_escuela;
             $datosRegistro['status'] = 'i';
 
-            if (!empty($datosAlumno) && !Alumno::validaNombreStatic($datosAlumno)) {
+            if (! empty($datosAlumno) && ! Alumno::validaNombreStatic($datosAlumno)) {
                 return response("Error: Caracteres no permitidos en el nombre: {$datosAlumno['nombre']} {$datosAlumno['apellido_paterno']} {$datosAlumno['apellido_materno']}", 400);
             }
 
-            if (!empty($datosAlumno) && !Alumno::validaEntidadStatic($datosAlumno)) {
+            if (! empty($datosAlumno) && ! Alumno::validaEntidadStatic($datosAlumno)) {
                 return response("Error: Favor de revisar la entidad de nacimiento: {$datosAlumno['id_renapo']} , no coincide con la entidad en curp", 400);
             }
 
             $parametros = [
-                'curp'            => $datosAlumno['curp'] ?? null,
+                'curp' => $datosAlumno['curp'] ?? null,
                 'id_licenciatura' => $datosRegistro['id_licenciatura'] ?? null,
                 'id_especialidad' => $datosRegistro['id_especialidad'] ?? null,
-                'matricula'       => $datosRegistro['matricula'] ?? null,
-                'semestre'        => $datosRegistro['semestre'] ?? null,
-                'id_escuela'      => $id_escuela,
-                'captura'         => $this->captura_actual
+                'matricula' => $datosRegistro['matricula'] ?? null,
+                'semestre' => $datosRegistro['semestre'] ?? null,
+                'id_escuela' => $id_escuela,
+                'captura' => $this->captura_actual,
             ];
 
-            [$errores, $nid] = (new Registro())->altaAlumno($parametros);
+            [$errores, $nid] = (new Registro)->altaAlumno($parametros);
 
             if (empty($errores)) {
                 $datosCurp = Alumno::infoCurpStatic($datosAlumno['curp'] ?? '', $this->captura_actual);
@@ -1029,16 +1046,16 @@ class AlumnosController extends sibenController
                     return response('Error fecha CURP', 400);
                 }
 
-                $datosAlumno['fecha_nacimiento'] = ($datosCurp['anio'] ?? '') . '-' . ($datosCurp['mes'] ?? '') . '-' . ($datosCurp['dia'] ?? '');
+                $datosAlumno['fecha_nacimiento'] = ($datosCurp['anio'] ?? '').'-'.($datosCurp['mes'] ?? '').'-'.($datosCurp['dia'] ?? '');
                 $datosAlumno['entidad_nacimiento'] = $datosCurp['entidad'] ?? '';
 
-                $datosRegistro['apoyos'] = (new Registro())->uneApoyos($datosRegistro);
+                $datosRegistro['apoyos'] = (new Registro)->uneApoyos($datosRegistro);
 
                 if (($datosAlumno['discapacidad'] ?? 'n') === 'n') {
                     $datosAlumno['tipo_discapacidad'] = 0;
                 }
 
-                if (!empty($nid)) {
+                if (! empty($nid)) {
                     if (count($nid) == 1) {
                         $alumId = $nid[0]->numero_identificador ?? $nid[0]['Alumno']['numero_identificador'] ?? null;
 
@@ -1078,12 +1095,13 @@ class AlumnosController extends sibenController
                     }
                 }
             } else {
-                $mensajes = "";
+                $mensajes = '';
                 for ($i = 1; $i <= 4; $i++) {
-                    if (!empty($errores[$i])) {
-                        $mensajes .= $errores[$i] . "\n";
+                    if (! empty($errores[$i])) {
+                        $mensajes .= $errores[$i]."\n";
                     }
                 }
+
                 return response($mensajes, 400);
             }
         }
@@ -1117,9 +1135,9 @@ class AlumnosController extends sibenController
      */
     public function opcionCambioEscuela()
     {
-        $ctx        = $this->contexto();
+        $ctx = $this->contexto();
         $id_escuela = $ctx['id_escuela'] ?? session('Usuario.id_escuela');
-        $nivel      = $ctx['nivel'] ?? null;
+        $nivel = $ctx['nivel'] ?? null;
 
         if ($nivel != 4) {
             return redirect()->route('alumnos.index');
@@ -1146,9 +1164,9 @@ class AlumnosController extends sibenController
      */
     public function alumnoCambioEscuela(Request $request)
     {
-        $ctx        = $this->contexto();
+        $ctx = $this->contexto();
         $id_escuela = $ctx['id_escuela'] ?? session('Usuario.id_escuela');
-        $captura    = $this->captura_actual;
+        $captura = $this->captura_actual;
 
         $criterios = $request->input('Alumno', []);
         $nid = $criterios['numero_identificador'] ?? null;
@@ -1175,9 +1193,9 @@ class AlumnosController extends sibenController
         $escuelasMap = [];
         foreach ($listaEscuela as $esc) {
             $escuelasMap[$esc->id] = [
-                'escuela'    => $esc->escuela,
+                'escuela' => $esc->escuela,
                 'id_entidad' => $esc->id_entidad,
-                'entidad'    => $entidad[$esc->id_entidad] ?? ''
+                'entidad' => $entidad[$esc->id_entidad] ?? '',
             ];
         }
 
@@ -1188,24 +1206,24 @@ class AlumnosController extends sibenController
             $escInfo = $escuelasMap[$alumno->id_escuela] ?? [];
 
             $dataHist = $alumno->toArray();
-            $dataHist['escuela']    = $escInfo['escuela'] ?? '';
-            $dataHist['entidad']    = $escInfo['entidad'] ?? '';
+            $dataHist['escuela'] = $escInfo['escuela'] ?? '';
+            $dataHist['entidad'] = $escInfo['entidad'] ?? '';
             $dataHist['id_entidad'] = $escInfo['id_entidad'] ?? '';
 
             $sostEsc2 = Escuela2::find($alumno->id_escuela);
             $soste2 = $sostEsc2->sostenimiento ?? null;
 
             $elegirButton = true;
-            $parametros = "data[Registro][id]=" . $alumno->id_registro;
+            $parametros = 'data[Registro][id]='.$alumno->id_registro;
 
             $url = route('alumnos.cambioEscuela');
             if ($elegirButton) {
                 $evento = "enviaBusqueda('$url','$parametros', this.id);";
-                $boton = '<input id="' . $alumno->id_registro . '" type="button" value="Cambio s/conflicto" onclick="' . $evento . '" class="boton__primario" style="padding: 4px 10px; font-size: 0.8rem; cursor: pointer;"/>';
+                $boton = '<input id="'.$alumno->id_registro.'" type="button" value="Cambio s/conflicto" onclick="'.$evento.'" class="boton__primario" style="padding: 4px 10px; font-size: 0.8rem; cursor: pointer;"/>';
             } else {
-                $parametros .= "&data[Conflicto][id_escuela]=" . $alumno->id_escuela;
+                $parametros .= '&data[Conflicto][id_escuela]='.$alumno->id_escuela;
                 $evento = "enviaBusqueda('$url','$parametros', this.id);";
-                $boton = '<input id="' . $alumno->id_registro . '" type="button" value="Cambio c/conflicto" onclick="' . $evento . '" class="boton__secundario" style="background-color: var(--error, #dc3545); color: #fff; padding: 4px 10px; font-size: 0.8rem; cursor: pointer;" />';
+                $boton = '<input id="'.$alumno->id_registro.'" type="button" value="Cambio c/conflicto" onclick="'.$evento.'" class="boton__secundario" style="background-color: var(--error, #dc3545); color: #fff; padding: 4px 10px; font-size: 0.8rem; cursor: pointer;" />';
             }
 
             if (($alumno->semestre < 9 && $alumno->modalidad == 'e') || ($alumno->semestre < 13 && $alumno->modalidad == 'm')) {
@@ -1232,7 +1250,7 @@ class AlumnosController extends sibenController
      */
     public function resolverConflictos(Request $request, $id_registro = null)
     {
-        if (!$id_registro) {
+        if (! $id_registro) {
             return redirect()->route('alumnos.index');
         }
 
@@ -1245,7 +1263,7 @@ class AlumnosController extends sibenController
 
         if ($request->isMethod('post') && $request->has('Registro')) {
             $dataReg = $request->input('Registro', []);
-            if (!empty($dataReg['id']) && $conflicto && !empty($conflicto->id)) {
+            if (! empty($dataReg['id']) && $conflicto && ! empty($conflicto->id)) {
                 Registro::where('id', $dataReg['id'])->update($dataReg);
                 Conflicto::where('id', $conflicto->id)->update(['status' => 's']);
             } else {
@@ -1278,19 +1296,19 @@ class AlumnosController extends sibenController
      */
     public function cambioEscuela(Request $request)
     {
-        $ctx        = $this->contexto();
+        $ctx = $this->contexto();
         $id_escuela = $ctx['id_escuela'] ?? session('Usuario.id_escuela');
 
         $idRegistro = $request->input('Registro.id');
         if ($idRegistro) {
             Registro::where('id', $idRegistro)->update([
                 'id_escuela' => $id_escuela,
-                'status'     => 'x'
+                'status' => 'x',
             ]);
         }
 
         $conflictoData = $request->input('Conflicto', []);
-        if (!empty($conflictoData)) {
+        if (! empty($conflictoData)) {
             $conflictoData['status'] = 'n';
             $conflictoData['id_registro'] = $idRegistro;
             Conflicto::create($conflictoData);
@@ -1307,6 +1325,7 @@ class AlumnosController extends sibenController
     {
         $id_municipio = $request->input('EscuelaPractica.id_municipio');
         $opciones = Municipio::where('id_entidad', $id_municipio)->orderBy('municipio')->pluck('municipio', 'id');
+
         return view('elements.opciones2', compact('opciones'));
     }
 
@@ -1314,6 +1333,7 @@ class AlumnosController extends sibenController
     {
         $id_entidad = $request->input('AlumnoBachillerato.id_entidad');
         $opciones = Municipio::where('id_entidad', $id_entidad)->orderBy('municipio')->pluck('municipio', 'id');
+
         return view('elements.opciones2', compact('opciones'));
     }
 
@@ -1324,6 +1344,7 @@ class AlumnosController extends sibenController
         $idEntidad = $entidad ? $entidad->id : null;
 
         $opciones = Municipio::where('id_entidad', $idEntidad)->orderBy('municipio')->pluck('municipio', 'id');
+
         return view('elements.opciones2', compact('opciones'));
     }
 
@@ -1331,6 +1352,7 @@ class AlumnosController extends sibenController
     {
         $entidad_nacimiento = $request->input('Alumno.id_renapo');
         $opciones = Municipio::where('id_entidad', $entidad_nacimiento)->orderBy('municipio')->pluck('municipio', 'id');
+
         return view('elements.opciones2', compact('opciones'));
     }
 
@@ -1338,6 +1360,7 @@ class AlumnosController extends sibenController
     {
         $pais = $request->input('Alumno.pais');
         $opciones = EntidadNal::where('id_pais', $pais)->orderBy('nombre')->pluck('nombre', 'id');
+
         return view('elements.opciones2', compact('opciones'));
     }
 
@@ -1345,6 +1368,7 @@ class AlumnosController extends sibenController
     {
         $pais = $request->input('Alumno.pais_residencia');
         $opciones = EntidadNal::where('id_pais', $pais)->orderBy('nombre')->pluck('nombre', 'id');
+
         return view('elements.opciones2', compact('opciones'));
     }
 
@@ -1352,6 +1376,7 @@ class AlumnosController extends sibenController
     {
         $pais = $request->input('Alumno.pais_procedencia');
         $opciones = EntidadNal::where('id_pais', $pais)->orderBy('nombre')->pluck('nombre', 'id');
+
         return view('elements.opciones2', compact('opciones'));
     }
 
@@ -1359,6 +1384,7 @@ class AlumnosController extends sibenController
     {
         $entidad = $request->input('Alumno.entidad_domicilio');
         $opciones = Municipio::where('id_entidad', $entidad)->orderBy('municipio')->pluck('municipio', 'id');
+
         return view('elements.opciones2', compact('opciones'));
     }
 
@@ -1369,7 +1395,7 @@ class AlumnosController extends sibenController
 
         $opciones = [];
         foreach ($escuelas as $esc) {
-            $opciones[$esc->id] = $esc->escuela_practica . ' Clave: ' . $esc->clave_ct;
+            $opciones[$esc->id] = $esc->escuela_practica.' Clave: '.$esc->clave_ct;
         }
 
         return view('elements.opciones2', compact('opciones'));
@@ -1382,10 +1408,11 @@ class AlumnosController extends sibenController
 
         $opciones = [];
         foreach ($bachilleratos as $bach) {
-            $opciones[$bach->id] = $bach->nombre . ' Clave: ' . $bach->clave;
+            $opciones[$bach->id] = $bach->nombre.' Clave: '.$bach->clave;
         }
 
         $opciones[0] = 'Otro';
+
         return view('elements.opciones2', compact('opciones'));
     }
 
@@ -1411,12 +1438,12 @@ class AlumnosController extends sibenController
     {
         $ctx = $this->contexto();
         $id_escuela = $ctx['id_escuela'] ?? session('Usuario.id_escuela');
-        
-        $id_lic = $request->input('Vuelta.id_licenciatura') 
-                ?? $request->input('Registro.id_licenciatura') 
+
+        $id_lic = $request->input('Vuelta.id_licenciatura')
+                ?? $request->input('Registro.id_licenciatura')
                 ?? $request->input('id_licenciatura');
-                
-        $semestre = $request->input('Vuelta.semestre') 
+
+        $semestre = $request->input('Vuelta.semestre')
                  ?? $request->input('Registro.semestre', 1);
 
         // 1. Obtener los IDs de especialidades de esta escuela y licenciatura
@@ -1442,7 +1469,7 @@ class AlumnosController extends sibenController
     {
         $ctx = $this->contexto();
         $id_escuela = $ctx['id_escuela'] ?? session('Usuario.id_escuela');
-        
+
         $id_lic = $request->input('Vuelta.id_licenciatura') ?? $request->input('Registro.id_licenciatura') ?? $request->input('id_licenciatura');
         $id_esp = $request->input('Vuelta.id_especialidad') ?? $request->input('Registro.id_especialidad') ?? $request->input('id_especialidad');
         $semestre = $request->input('Vuelta.semestre') ?? $request->input('Registro.semestre', 1);
@@ -1471,11 +1498,11 @@ class AlumnosController extends sibenController
     {
         $ctx = $this->contexto();
         $id_escuela = $ctx['id_escuela'] ?? session('Usuario.id_escuela');
-        
+
         $id_lic = $request->input('Vuelta.id_licenciatura') ?? $request->input('Registro.id_licenciatura') ?? $request->input('id_licenciatura');
         $id_esp = $request->input('Vuelta.id_especialidad') ?? $request->input('Registro.id_especialidad') ?? $request->input('id_especialidad');
-        $mod    = $request->input('Vuelta.modalidad')       ?? $request->input('Registro.modalidad')       ?? $request->input('modalidad');
-        $semestre = $request->input('Vuelta.semestre')    ?? $request->input('Registro.semestre', 1);
+        $mod = $request->input('Vuelta.modalidad') ?? $request->input('Registro.modalidad') ?? $request->input('modalidad');
+        $semestre = $request->input('Vuelta.semestre') ?? $request->input('Registro.semestre', 1);
 
         $query = EscuelaLicenciatura::where('id_escuela', $id_escuela)
             ->where('id_licenciatura', $id_lic);
@@ -1503,10 +1530,10 @@ class AlumnosController extends sibenController
 
     public function semestreOpciones(Request $request)
     {
-        $modalidad       = $request->input('Vuelta.modalidad')       ?? $request->input('Registro.modalidad')       ?? $request->input('modalidad');
+        $modalidad = $request->input('Vuelta.modalidad') ?? $request->input('Registro.modalidad') ?? $request->input('modalidad');
         $id_licenciatura = $request->input('Vuelta.id_licenciatura') ?? $request->input('Registro.id_licenciatura') ?? $request->input('id_licenciatura');
         $id_especialidad = $request->input('Vuelta.id_especialidad') ?? $request->input('Registro.id_especialidad') ?? $request->input('id_especialidad');
-        
+
         $semestres = [];
         $paridad = ((int) $this->captura_actual) % 2;
 
@@ -1533,24 +1560,28 @@ class AlumnosController extends sibenController
         }
 
         $opciones = $semestres;
+
         return view('elements.opciones2', compact('opciones'));
     }
 
     public function actualizaRenglon(Request $request)
     {
         $info = $request->all();
+
         return view('elements.actualizarRenglon', compact('info'));
     }
 
     public function renglonEscuela()
     {
         $escuelaCambio = session('Usuario.escuela');
+
         return view('elements.actualizarRenglonEscuela', compact('escuelaCambio'));
     }
 
     public function renglonTexto()
     {
         $texto = session('Usuario.entidad');
+
         return view('elements.actualizarRenglonTexto', compact('texto'));
     }
 
@@ -1560,9 +1591,29 @@ class AlumnosController extends sibenController
             $request->input('Alumno.nombre'),
             $request->input('Alumno.apellido_paterno'),
             $request->input('Alumno.apellido_materno'),
-            $request->input('Alumno.curp')
+            $request->input('Alumno.curp'),
         ];
 
         return view('elements.renglon', compact('renglon'));
+    }
+
+    public function bajasDefinitiva()
+    {
+        $ctx = $this->contexto();
+
+        if (! $ctx['nivel']) {
+            return redirect()->route('login');
+        }
+
+        $escuelas = Escuela2::where('status', 'a')
+            ->where('unica', '<', 2)
+            ->where('id_entidad', $ctx['id_entidad'])
+            ->where('modulo', $ctx['modulo'])
+            ->orderBy('escuela')
+            ->pluck('escuela', 'id');
+
+        $anterior = route('alumnos.index');
+
+        return view('alumnos.bajas_definitiva', compact('escuelas', 'anterior'));
     }
 }
